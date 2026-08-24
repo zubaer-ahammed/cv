@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Microsoft Word temporary/lock files
+~$*
