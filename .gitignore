@@ -3,3 +3,6 @@
 
 # Microsoft Word temporary/lock files
 ~$*
+node_modules/
+source/*.html
+source/cv.docx

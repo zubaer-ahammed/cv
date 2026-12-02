@@ -1,0 +1,175 @@
+{
+ "name": "Md. Zubaer Ahammed",
+ "title": "Senior Full-Stack & AI Engineer",
+ "location": "Dhaka, Bangladesh · Open to remote",
+ "phone": "+880 1743 214607",
+ "email": "zubaerahammed223@gmail.com",
+ "links": [
+  "zubaer.com",
+  "linkedin.com/in/zubaerahammed",
+  "github.com/zubaer-ahammed",
+  "upwork.com/fl/zubaer"
+ ],
+ "profile": [
+  "Senior Full-Stack & AI Engineer with 10+ years of building production web and mobile software. Since 2018 I have been the senior developer behind academy+, a UK e-learning group whose platforms serve 1M+ learners across 900+ courses. I architected its learning management system and now lead its LLM-powered features and AI-assisted development.",
+  "I work across Python (Django, FastAPI), Go, TypeScript (React, Next.js), PHP (Laravel) and Kotlin, deploy on AWS with Docker, and bring a security background: Google Cybersecurity certified, with a published post-quantum cryptography SDK. Top Rated on Upwork with 100% Job Success."
+ ],
+ "experience": [
+  {
+   "role": "Senior Full Stack Developer",
+   "org": "Staff Skills academy+",
+   "where": "UK (remote)",
+   "dates": "2018 – Present",
+   "bullets": [
+    "Architected and built the company's learning management system from the ground up; academy+ platforms (New Skills Academy, Staff Skills Academy) now serve 1M+ learners across 900+ courses.",
+    "Lead AI integration across the platform: LLM-powered features, chatbots and retrieval-augmented generation (RAG) on OpenAI and Anthropic APIs, plus AI-assisted development workflows for the team.",
+    "Own the full lifecycle: system architecture, REST APIs, AWS deployment (EC2, RDS, S3, SQS) and DevOps, on PHP/Laravel, Python/Django, React, WordPress and MySQL/PostgreSQL."
+   ]
+  },
+  {
+   "role": "Full Stack Web Developer",
+   "org": "Be-a Education Ltd",
+   "where": "UK (remote)",
+   "dates": "2015 – 2022",
+   "bullets": [
+    "Built back-end and front-end features with a distributed team, engineered the underlying REST APIs and handled DevOps.",
+    "Introduced Git-based workflows and automated deployment pipelines."
+   ]
+  },
+  {
+   "role": "Backend & Mobile App Developer",
+   "org": "FishVerify Inc.",
+   "where": "US (remote)",
+   "dates": "2017 – 2020",
+   "bullets": [
+    "Built the backend APIs for FishVerify, an AI-powered mobile app that identifies fish species from photos with computer vision (Google AutoML).",
+    "Developed the API server in Java/Servlets and contributed to the Android (Java) and iOS (Swift) apps."
+   ]
+  },
+  {
+   "role": "Web Developer",
+   "org": "InvestAsian Ltd",
+   "where": "",
+   "dates": "2017 – 2021",
+   "bullets": [
+    "Built and maintained the InvestAsian property and stock investment platform (PHP, WordPress, JavaScript) and managed its web server infrastructure."
+   ]
+  },
+  {
+   "role": "Freelance Full-Stack Developer",
+   "org": "Upwork",
+   "where": "Remote",
+   "dates": "2013 – 2022",
+   "bullets": [
+    "Top Rated with 100% Job Success across 50+ projects and 3,000+ hours for clients in the UK, US and Europe.",
+    "Delivered Python/Django and Laravel web apps, WordPress themes and plugins (published on the official directory), API integrations (Stripe, Shopify, Google) and AI/chatbot features."
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "name": "ZubLMS",
+   "link": "zublms.com",
+   "stack": "Go · React · TypeScript · PostgreSQL · MCP",
+   "text": "Corporate learning platform built as a Go modular monolith with a React/TypeScript client, a versioned OpenAPI API, PostgreSQL with River background workers, S3 storage, OIDC single sign-on and Model Context Protocol (MCP) integration."
+  },
+  {
+   "name": "Compilers.zubaer",
+   "link": "compilers.zubaer.com",
+   "stack": "Next.js · TypeScript · Docker · WebAssembly",
+   "text": "Online compilers with a step-by-step debugger: Monaco editor and xterm.js terminal, code executed in a private, sandboxed Piston engine, and formatters compiled to WebAssembly running in the browser."
+  },
+  {
+   "name": "Zubaer Tools",
+   "link": "tools.zubaer.com",
+   "stack": "WebAssembly · ONNX Runtime Web · Pyodide",
+   "text": "59 free browser-based tools for images, PDFs and networking that keep files on the user's device, using on-device AI models and Python in the browser."
+  },
+  {
+   "name": "ZubQuant",
+   "link": "npm & Packagist",
+   "stack": "TypeScript · PHP · Laravel · Cryptography",
+   "text": "Zero-dependency post-quantum cryptography SDK (NIST FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65, X-Wing hybrid KEM) with one wire format shared by browser, Node.js, PHP and Laravel."
+  },
+  {
+   "name": "30+ Android apps",
+   "link": "zubaer.com/apps",
+   "stack": "Kotlin · Jetpack Compose · ML Kit",
+   "text": "Native Android apps including developer and learning tools (8086/8085/8051 assembly studios, C/C++ Studio, Logic Gate Studio), with Google Play Billing, AdMob, Glance widgets, CameraX and Firebase."
+  }
+ ],
+ "skills": [
+  [
+   "AI & LLMs",
+   "LLM integration (OpenAI, Anthropic), RAG, vector databases, Model Context Protocol (MCP), LangChain, prompt engineering, AI-assisted development (Claude Code, Cursor, Codex), on-device ML (ML Kit, ONNX Runtime Web)"
+  ],
+  [
+   "Languages",
+   "Python, Go, TypeScript, JavaScript, PHP, Kotlin, Java, SQL"
+  ],
+  [
+   "Back end",
+   "Laravel, Django, FastAPI, Node.js (Fastify, Express), REST and OpenAPI, background job queues"
+  ],
+  [
+   "Front end & mobile",
+   "React, Next.js, Vue.js, Inertia.js, Tailwind CSS, Android (Jetpack Compose, Material 3), WebAssembly"
+  ],
+  [
+   "Cloud & DevOps",
+   "AWS (EC2, RDS, S3, SQS, Lambda), Docker, Kubernetes, CI/CD, Linux server administration, Cloudflare"
+  ],
+  [
+   "Data",
+   "PostgreSQL, MySQL/MariaDB, MongoDB, Redis"
+  ],
+  [
+   "Security",
+   "Application security and code review, post-quantum cryptography (ML-KEM, ML-DSA)"
+  ],
+  [
+   "Platforms",
+   "WordPress (custom themes and plugins), WooCommerce, Shopify API"
+  ]
+ ],
+ "education": [
+  [
+   "B.Sc. in Computer Science & Engineering",
+   "Bangladesh Open University",
+   "2022 – 2027 (expected April 2027)"
+  ],
+  [
+   "B.Sc. in Civil Engineering",
+   "Chittagong University of Engineering & Technology",
+   "2017"
+  ]
+ ],
+ "certifications": [
+  [
+   "IBM Full Stack Software Developer Professional Certificate",
+   "IBM / Coursera",
+   "2025"
+  ],
+  [
+   "Google Cybersecurity Professional Certificate",
+   "Google / Coursera",
+   "2024"
+  ],
+  [
+   "Data Science: Machine Learning",
+   "Harvard Online (HarvardX)",
+   "2023"
+  ]
+ ],
+ "languages": [
+  [
+   "Bangla",
+   "Native"
+  ],
+  [
+   "English",
+   "Fluent"
+  ]
+ ],
+ "references": "Available on request."
+}
