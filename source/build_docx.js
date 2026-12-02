@@ -3,7 +3,7 @@ const {Document,Packer,Paragraph,TextRun,TabStopType,LevelFormat,BorderStyle}=re
 const D=JSON.parse(fs.readFileSync('cv.json','utf8'));
 const ACC='2B633E',INK='152B20',MUT='435B4B',F='Calibri';
 const RIGHT=12240-900*2;
-const r=(t,o={})=>new TextRun({text:t,font:F,size:21,color:INK,...o});
+const r=(t,o={})=>new TextRun({text:t,font:F,size:22,color:INK,...o});
 const H=t=>new Paragraph({children:[r(t,{bold:true,size:27,color:'0E1412'})],spacing:{before:220,after:80},keepNext:true,
   border:{bottom:{style:BorderStyle.SINGLE,size:8,color:ACC,space:2}}});
 const row=(left,right)=>new Paragraph({tabStops:[{type:TabStopType.RIGHT,position:RIGHT}],spacing:{before:60,after:20},keepNext:true,
@@ -35,7 +35,7 @@ D.certifications.forEach(([a,b,c])=>kids.push(row([r(a,{bold:true}),r(' — '+b,
 kids.push(H('Languages'));
 kids.push(P(D.languages.map(([a,b])=>`${a} (${b})`).join(' · ')));
 const doc=new Document({creator:D.name,title:`${D.name} CV`,
- styles:{default:{document:{run:{font:F,size:21}}}},
+ styles:{default:{document:{run:{font:F,size:22}}}},
  numbering:{config:[{reference:'b',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:'left',style:{paragraph:{indent:{left:300,hanging:220}}}}]}]},
  sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:720,bottom:720,left:900,right:900}}},children:kids}]});
 Packer.toBuffer(doc).then(b=>{fs.writeFileSync('cv.docx',b);console.log('docx ok')});
