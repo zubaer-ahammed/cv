@@ -1,17 +1,17 @@
 const fs=require('fs');
 const {Document,Packer,Paragraph,TextRun,TabStopType,LevelFormat,BorderStyle}=require('docx');
 const D=JSON.parse(fs.readFileSync('cv.json','utf8'));
-const ACC='C05621',INK='222222',MUT='555555',F='Calibri';
+const ACC='2B633E',INK='152B20',MUT='435B4B',F='Calibri';
 const RIGHT=12240-900*2;
 const r=(t,o={})=>new TextRun({text:t,font:F,size:21,color:INK,...o});
-const H=t=>new Paragraph({children:[r(t.toUpperCase(),{bold:true,size:25,color:ACC})],spacing:{before:220,after:80},keepNext:true,
+const H=t=>new Paragraph({children:[r(t,{bold:true,size:27,color:'0E1412'})],spacing:{before:220,after:80},keepNext:true,
   border:{bottom:{style:BorderStyle.SINGLE,size:8,color:ACC,space:2}}});
 const row=(left,right)=>new Paragraph({tabStops:[{type:TabStopType.RIGHT,position:RIGHT}],spacing:{before:60,after:20},keepNext:true,
   children:[...left,r('\t'),r(right,{color:MUT})]});
 const bullet=t=>new Paragraph({numbering:{reference:'b',level:0},spacing:{after:20},children:[r(t)]});
 const P=t=>new Paragraph({spacing:{after:80},children:[r(t)]});
 const kids=[
- new Paragraph({children:[r(D.name.toUpperCase(),{bold:true,size:44,color:'1A1A1A'})]}),
+ new Paragraph({children:[r(D.name.toUpperCase(),{bold:true,size:44,color:'0E1412'})]}),
  new Paragraph({spacing:{after:40},children:[r(D.title,{bold:true,size:26,color:ACC})]}),
  new Paragraph({children:[r(`${D.location} · ${D.phone} · ${D.email}`,{size:19,color:MUT})]}),
  new Paragraph({children:[r(D.links.join(' · '),{size:19,color:MUT})]}),

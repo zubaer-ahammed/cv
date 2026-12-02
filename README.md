@@ -18,7 +18,7 @@ npm install                      # once, for the docx package
 python3 build_html.py            # writes ats.html and designed.html
 node build_docx.js               # writes cv.docx
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CHROME" --headless=new --no-pdf-header-footer --print-to-pdf=../Md_Zubaer_Ahammed_CV.pdf ats.html
-"$CHROME" --headless=new --no-pdf-header-footer --print-to-pdf=../Md_Zubaer_Ahammed_CV_Designed.pdf designed.html
+"$CHROME" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=../Md_Zubaer_Ahammed_CV.pdf ats.html
+"$CHROME" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=../Md_Zubaer_Ahammed_CV_Designed.pdf designed.html
 mv cv.docx ../Md_Zubaer_Ahammed_CV.docx
 ```

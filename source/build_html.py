@@ -2,28 +2,28 @@
 import json, html, base64, os
 D = json.load(open('cv.json'))
 e = html.escape
-ACC = '#C05621'
+ACC = '#2B633E'
 
 def links_line(sep=' · '):
     return sep.join(e(x) for x in D['links'])
 
 # ---------------- ATS (single column, US Letter, real text) ----------------
-ats = f'''<!doctype html><html><head><meta charset="utf-8"><title>{e(D['name'])} CV</title><style>
+ats = f'''<!doctype html><html><head><meta charset="utf-8"><title>{e(D['name'])} CV</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"><style>
 @page {{ size: Letter; margin: 0.5in 0.62in; }}
 * {{ box-sizing: border-box; }}
-body {{ font-family: Calibri, Carlito, "Segoe UI", Inter, Arial, sans-serif; color:#222; font-size:10.6pt; line-height:1.38; margin:0; }}
-h1 {{ font-size:22pt; letter-spacing:.5px; margin:0; color:#1A1A1A; text-transform:uppercase; }}
-.title {{ color:{ACC}; font-weight:700; font-size:13pt; margin:2px 0 4px; }}
-.contact {{ color:#555; font-size:9.6pt; }}
-h2 {{ color:{ACC}; font-size:12.5pt; margin:14px 0 6px; padding-bottom:3px; border-bottom:1.2px solid {ACC}; text-transform:uppercase; letter-spacing:.3px; page-break-after:avoid; }}
+body {{ font-family: Sora, "Helvetica Neue", Arial, sans-serif; color:#152B20; font-size:9.6pt; line-height:1.45; margin:0; }}
+h1 {{ font-family: Syne, Sora, Arial, sans-serif; font-size:24pt; font-weight:800; letter-spacing:-.3px; margin:0; color:#0E1412; }}
+.title {{ color:{ACC}; font-weight:600; font-size:12pt; margin:2px 0 4px; }}
+.contact {{ color:#435B4B; font-size:9.6pt; }}
+h2 {{ font-family: Syne, Sora, Arial, sans-serif; color:#0E1412; font-size:13pt; font-weight:700; margin:14px 0 6px; padding-bottom:3px; border-bottom:1.5px solid {ACC}; page-break-after:avoid; }}
 p {{ margin:0 0 6px; }}
 .job {{ margin:0 0 7px; page-break-inside:avoid; }}
 .row {{ display:flex; justify-content:space-between; gap:12px; }}
-.row b {{ color:#1A1A1A; }}
-.dates {{ color:#555; white-space:nowrap; }}
+.row b {{ color:#0E1412; font-weight:600; }}
+.dates {{ color:#435B4B; white-space:nowrap; }}
 ul {{ margin:3px 0 0; padding-left:18px; }} li {{ margin:2px 0; }}
 .proj {{ margin:0 0 5px; page-break-inside:avoid; }}
-.muted {{ color:#555; }}
+.muted {{ color:#435B4B; }}
 .sk {{ margin:2px 0; }}
 </style></head><body>
 <h1>{e(D['name'])}</h1>
@@ -73,38 +73,39 @@ skill_groups = ''.join(
     ''.join(f'<span class="chip{" hot" if k == "AI & LLMs" else ""}">{e(s)}</span>' for s in split_items(v)) +
     '</div></div>' for k, v in D['skills'])
 
-des = f'''<!doctype html><html><head><meta charset="utf-8"><title>{e(D['name'])} CV (designed)</title><style>
+des = f'''<!doctype html><html><head><meta charset="utf-8"><title>{e(D['name'])} CV (designed)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"><style>
 @page {{ size: A4; margin: 0; }}
 * {{ box-sizing:border-box; }}
 html,body {{ margin:0; }}
-body {{ font-family: Inter, "Segoe UI", Arial, sans-serif; color:#2B2522; font-size:8.9pt; line-height:1.42; }}
+body {{ font-family: Sora, "Helvetica Neue", Arial, sans-serif; color:#152B20; font-size:8.9pt; line-height:1.42; }}
 .page {{ display:flex; min-height:297mm; }}
-.sidebg {{ position:fixed; left:0; top:0; bottom:0; width:72mm; background:#F6EEE4; z-index:-1; }}
+.sidebg {{ position:fixed; left:0; top:0; bottom:0; width:72mm; background:#EFF1E7; z-index:-1; }}
 .side, .main {{ -webkit-box-decoration-break:clone; box-decoration-break:clone; }}
 .side {{ width:72mm; padding:12mm 7mm 10mm 9mm; }}
 .main {{ flex:1; padding:12mm 10mm 10mm 9mm; }}
 .main .band ~ * {{ }}
 .photo {{ width:44mm; height:44mm; border-radius:50%; border:3px solid {ACC}; overflow:hidden; margin:0 auto 7mm; }}
 .photo img {{ width:100%; height:100%; object-fit:cover; display:block; }}
-.sh {{ color:{ACC}; font-weight:800; letter-spacing:3px; font-size:9.6pt; text-transform:uppercase; border-bottom:1px solid #E2B48F; padding-bottom:3px; margin:5mm 0 3mm; }}
+.sh {{ font-family: Syne, Sora, sans-serif; color:#0E1412; font-weight:700; font-size:11pt; border-bottom:1px solid #B8C7B5; padding-bottom:3px; margin:5mm 0 3mm; }}
 .side p {{ margin:0 0 2.5mm; }}
 .kv {{ display:flex; justify-content:space-between; margin:1.2mm 0; }} .kv span:last-child {{ color:{ACC}; }}
-.band {{ background:#38302C; color:#fff; margin:-12mm -10mm 6mm -9mm; padding:12mm 10mm 8mm 9mm; }}
-.band h1 {{ margin:0; font-size:24pt; letter-spacing:3px; text-transform:uppercase; font-weight:800; }}
-.band .t {{ color:#F0A56E; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; font-size:10.5pt; margin-top:3mm; }}
-.mh {{ color:{ACC}; font-weight:800; letter-spacing:3px; font-size:11pt; text-transform:uppercase; border-bottom:1.2px solid #E2B48F; padding-bottom:3px; margin:5mm 0 3mm; page-break-after:avoid; }}
+.band {{ background:#0E1412; color:#fff; margin:-12mm -10mm 6mm -9mm; padding:12mm 10mm 8mm 9mm; }}
+.band h1 {{ font-family: Syne, Sora, sans-serif; margin:0; font-size:27pt; letter-spacing:-.4px; font-weight:800; color:#EDF1E9; }}
+.band .tag {{ font-family: "SF Mono", Menlo, monospace; font-size:7.6pt; letter-spacing:1.5px; text-transform:uppercase; color:#ABB8AD; margin-top:2.2mm; }}
+.band .t {{ color:#C5ED9A; font-weight:600; font-size:11.5pt; margin-top:2mm; }}
+.mh {{ font-family: Syne, Sora, sans-serif; color:#0E1412; font-weight:700; font-size:13pt; border-bottom:1.2px solid #B8C7B5; padding-bottom:3px; margin:5mm 0 3mm; page-break-after:avoid; }}
 .job {{ margin:0 0 3.2mm; page-break-inside:avoid; }}
-.jr {{ display:flex; justify-content:space-between; font-weight:800; font-size:10pt; }} .jr span:last-child {{ color:#7A6E68; font-weight:500; font-size:8.8pt; }}
+.jr {{ display:flex; justify-content:space-between; font-weight:800; font-size:10pt; }} .jr span:last-child {{ color:#5A6662; font-weight:500; font-size:8.8pt; }}
 .org {{ color:{ACC}; font-weight:700; font-size:9pt; margin-bottom:1mm; }}
 ul {{ margin:0; padding-left:4.2mm; }} li {{ margin:.6mm 0; }}
 .proj {{ margin:0 0 2.6mm; page-break-inside:avoid; }}
 .pr {{ display:flex; justify-content:space-between; gap:3mm; }} .pr b {{ font-size:9.6pt; }} .pr span {{ color:{ACC}; font-weight:600; font-size:8.4pt; }}
-.stack {{ color:#7A6E68; font-size:8.2pt; margin:.4mm 0 .6mm; }}
+.stack {{ color:#5A6662; font-size:8.2pt; margin:.4mm 0 .6mm; }}
 .sg {{ margin:0 0 2.2mm; }} .sgh {{ font-weight:800; font-size:8.6pt; margin-bottom:1mm; }}
 .chips {{ display:flex; flex-wrap:wrap; gap:1.2mm; }}
-.chip {{ border:1px solid #E2B48F; border-radius:99px; padding:.4mm 2.2mm; font-size:7.6pt; background:#fff; }}
-.chip.hot {{ background:#FBE3D2; border-color:{ACC}; font-weight:700; }}
-.ed {{ display:flex; justify-content:space-between; gap:3mm; margin:1.2mm 0; }} .ed span:last-child {{ color:#7A6E68; white-space:nowrap; }}
+.chip {{ border:1px solid #B8C7B5; border-radius:99px; padding:.4mm 2.2mm; font-size:7.6pt; background:#fff; }}
+.chip.hot {{ background:#E4F5CF; border-color:{ACC}; font-weight:700; }}
+.ed {{ display:flex; justify-content:space-between; gap:3mm; margin:1.2mm 0; }} .ed span:last-child {{ color:#5A6662; white-space:nowrap; }}
 a {{ color:inherit; text-decoration:none; }}
 </style></head><body><div class="sidebg"></div><div class="page">
 <aside class="side">
@@ -121,7 +122,7 @@ a {{ color:inherit; text-decoration:none; }}
 <p>{e(D['references'])}</p>
 </aside>
 <main class="main">
-<div class="band"><h1>{e(D['name'])}</h1><div class="t">{e(D['title'])}</div></div>
+<div class="band"><h1>{e(D['name'])}</h1><div class="t">{e(D['title'])}</div><div class="tag">Applied AI · Thoughtful engineering</div></div>
 <div class="mh">Experience</div>
 ''' + ''.join(f'''<div class="job"><div class="jr"><span>{e(j['role'])}</span><span>{e(j['dates'])}</span></div><div class="org">{e(j['org'])}{(' · ' + e(j['where'])) if j['where'] else ''}</div><ul>{''.join(f'<li>{e(b)}</li>' for b in j['bullets'])}</ul></div>''' for j in D['experience']) + '''
 <div class="mh">Selected Projects</div>
